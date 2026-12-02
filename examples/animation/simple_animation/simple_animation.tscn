@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://d1chuiu14iv3u"]
+
+[ext_resource type="PackedScene" uid="uid://cgh0k80tcpept" path="res://examples/movement_systems/first_person/player_first_person.tscn" id="1_53pkt"]
+[ext_resource type="Material" uid="uid://b1wfhv8wkmp25" path="res://resources/materials/ground_prototype_standard_material_3d.tres" id="2_lknrx"]
+[ext_resource type="PackedScene" uid="uid://bsrposhxasbs" path="res://examples/animation/simple_animation/animal_fox_animated.tscn" id="3_j2m8r"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_16hfp"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_gxv1x"]
+sky_material = SubResource("ProceduralSkyMaterial_16hfp")
+
+[sub_resource type="Environment" id="Environment_3253f"]
+background_mode = 1
+background_color = Color(0, 0.77554214, 0.93769556, 1)
+sky = SubResource("Sky_gxv1x")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+glow_enabled = true
+
+[node name="Node3D" type="Node3D" unique_id=304735483]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=255975161]
+environment = SubResource("Environment_3253f")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=521332519]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="PlayerFirstPerson" parent="." unique_id=1581087534 instance=ExtResource("1_53pkt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04708779, 0.9999995, 4.8802705)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=553448651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+collision_layer = 3
+size = Vector3(20, 1, 20)
+material = ExtResource("2_lknrx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=982965778]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1023413055]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -266.875
+offset_right = 266.875
+offset_bottom = 28.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel" unique_id=1565475730]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -264.5
+offset_top = -11.5
+offset_right = 264.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Custom Models"
+horizontal_alignment = 1
+
+[node name="animal-fox" parent="." unique_id=1261627065 instance=ExtResource("3_j2m8r")]

@@ -13,14 +13,14 @@ albedo_color = Color(0.972549, 0.27451, 0, 0)
 emission_enabled = true
 emission = Color(0.972549, 0.27451, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oabvs"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ur78l"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("3_aysq5")
 roughness = 0.6
 uv1_offset = Vector3(0.1, 0, 0)
 texture_repeat = false
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gg3lw"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nxx48"]
 resource_local_to_scene = true
 albedo_texture = ExtResource("3_aysq5")
 roughness = 0.6
@@ -2139,19 +2139,19 @@ closed_eye = ExtResource("3_atmtp")
 
 [node name="gobot" parent="." unique_id=772802592 instance=ExtResource("1_qg1mb")]
 
-[node name="Skeleton3D" parent="gobot/Armature" parent_id_path=PackedInt32Array(772802592, 2117167618) index="0" unique_id=1423043601]
+[node name="Skeleton3D" parent="gobot/Armature" parent_id_path=PackedInt32Array(772802592, 160312862) index="0" unique_id=258516372]
 bones/0/position = Vector3(0.125361, 0.0989139, 0.0728901)
 bones/0/rotation = Quaternion(0.77254915, 0.10769103, -0.13622104, 0.61074907)
 bones/1/position = Vector3(-0.109875, 0.0989111, -0.0510765)
 bones/1/rotation = Quaternion(0.6793683, -0.31008515, 0.39223418, 0.5370832)
-bones/2/position = Vector3(0, 0.3526543, 0)
-bones/2/rotation = Quaternion(0.06975642, -0.0010278135, 7.187199e-05, 0.9975636)
-bones/3/rotation = Quaternion(1, 1.0012837e-11, -7.557799e-08, 7.4505797e-09)
-bones/4/rotation = Quaternion(-0.48330253, -0.16175862, -0.058739252, 0.85837215)
-bones/5/rotation = Quaternion(0.38055357, 1.0367348e-06, -1.3003197e-05, 0.9247589)
-bones/6/rotation = Quaternion(-0.23821329, 0.5214543, 0.21894641, 0.7895584)
-bones/7/rotation = Quaternion(0.51306194, -9.928325e-07, 1.7558386e-05, 0.85835165)
-bones/8/rotation = Quaternion(-0.7116961, -0.24401407, -0.5891031, 0.29479405)
+bones/2/position = Vector3(0, 0.3516792, 0)
+bones/2/rotation = Quaternion(0.06973215, 0.026337694, -0.001841716, 0.99721634)
+bones/3/rotation = Quaternion(1, -5.7976506e-11, -7.502889e-08, 3.726773e-09)
+bones/4/rotation = Quaternion(-0.4875469, -0.13539523, -0.046105005, 0.8613016)
+bones/5/rotation = Quaternion(0.36344707, 1.046978e-06, -1.2418493e-05, 0.93161494)
+bones/6/rotation = Quaternion(-0.21517803, 0.549225, 0.23066704, 0.7738495)
+bones/7/rotation = Quaternion(0.5106742, -9.64498e-07, 1.7478851e-05, 0.8597744)
+bones/8/rotation = Quaternion(-0.6627839, -0.266604, -0.6436389, 0.27453378)
 bones/9/rotation = Quaternion(2.1693694e-07, 5.3554083e-07, -0.3950289, 0.91866875)
 bones/10/rotation = Quaternion(-0.28973204, -0.6374582, -0.21743803, 0.6800171)
 bones/11/rotation = Quaternion(0.48790604, -0.017439902, 0.008545421, 0.87268007)
@@ -2159,7 +2159,7 @@ bones/12/rotation = Quaternion(-0.3712239, -0.0019769692, 0.005853659, 0.9285228
 bones/13/rotation = Quaternion(-0.5023331, 1.5004906e-05, -2.8505408e-05, 0.86467415)
 bones/14/rotation = Quaternion(-0.3712239, -0.0019769794, 0.0058536893, 0.9285228)
 bones/15/rotation = Quaternion(-0.5023331, 1.4999904e-05, -2.8506805e-05, 0.86467415)
-bones/16/rotation = Quaternion(-0.59938794, 0.29121575, 0.7030559, 0.24827394)
+bones/16/rotation = Quaternion(-0.65318495, 0.27063859, 0.6533781, 0.27055725)
 bones/17/rotation = Quaternion(2.2720293e-07, -5.847489e-07, 0.3950289, 0.91866875)
 bones/18/rotation = Quaternion(-0.28973204, 0.6374582, 0.21743803, 0.6800171)
 bones/19/rotation = Quaternion(0.48790604, 0.017439902, -0.008545411, 0.87268007)
@@ -2170,12 +2170,12 @@ bones/23/rotation = Quaternion(-0.5023331, -1.5003405e-05, 2.8491406e-05, 0.8646
 bones/24/position = Vector3(0, 0.189977, 0)
 bones/24/rotation = Quaternion(-0.06975651, 4.5896506e-08, 3.0345004e-09, 0.99756414)
 
-[node name="Gobot" parent="gobot/Armature/Skeleton3D" index="0" unique_id=190570529]
+[node name="Gobot" parent="gobot/Armature/Skeleton3D" index="0" unique_id=1041315558]
 material_overlay = SubResource("StandardMaterial3D_t4001")
-surface_material_override/1 = SubResource("StandardMaterial3D_oabvs")
-surface_material_override/2 = SubResource("StandardMaterial3D_gg3lw")
+surface_material_override/1 = SubResource("StandardMaterial3D_ur78l")
+surface_material_override/2 = SubResource("StandardMaterial3D_nxx48")
 
-[node name="AnimationPlayer" parent="gobot" index="1" unique_id=1600099828]
+[node name="AnimationPlayer" parent="gobot" index="1" unique_id=649226092]
 libraries/ = SubResource("AnimationLibrary_03he3")
 libraries/custom_lib = ExtResource("6_vjupt")
 

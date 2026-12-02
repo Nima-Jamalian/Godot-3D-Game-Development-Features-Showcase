@@ -50,9 +50,7 @@ func _physics_process(delta: float) -> void:
 	# Calculate movement relative to the camera's horizontal rotation
 	var direction = Vector3(input_dir.x, 0, input_dir.y)
 	# moves the character in the direction the camera is facing horizontally.
-	direction = direction.rotated(
-		Vector3.UP, camera_pivot.rotation.y
-	)
+	direction = direction.rotated(Vector3.UP, camera_pivot.rotation.y)
 
 	if direction != Vector3.ZERO:
 		# Move the player
@@ -61,8 +59,8 @@ func _physics_process(delta: float) -> void:
 
 		# Calculate the direction the character should face
 		# atan2() allows us to calculate an angle from two components of a vector
-		var target_angle = atan2(direction.x, direction.z)
-
+		#var target_angle = atan2(-direction.x, -direction.z)
+		var target_angle = Vector3.FORWARD.signed_angle_to(direction, Vector3.UP)
 		# Smoothly rotate the character model
 		# We use clampf() to ensure that the interpolation weight passed to lerp_angle() stays between 0.0 and 1.0.
 		character_model.rotation.y = lerp_angle(

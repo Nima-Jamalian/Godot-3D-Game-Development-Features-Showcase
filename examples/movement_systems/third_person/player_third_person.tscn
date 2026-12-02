@@ -4,6 +4,9 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_657aw"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_n0u2x"]
+size = Vector3(1, 0.24304199, 0.35473633)
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mdrq5"]
 
 [node name="PlayerThirdPerson" type="CharacterBody3D" unique_id=1935455204 groups=["Player"]]
@@ -14,6 +17,10 @@ script = ExtResource("1_n0u2x")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Visuals" unique_id=1195120739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("CapsuleMesh_657aw")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Visuals" unique_id=434383439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.378479, -0.42885596)
+mesh = SubResource("BoxMesh_n0u2x")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1619759479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

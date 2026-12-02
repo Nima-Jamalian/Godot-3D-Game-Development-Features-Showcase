@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bsrposhxasbs"]
+
+[ext_resource type="PackedScene" uid="uid://c78ewf0i5snve" path="res://assets/models/animals/animal-fox.glb" id="1_c8pdp"]
+[ext_resource type="Script" uid="uid://ff2vlf0yurh0" path="res://examples/animation/simple_animation/animal_fox.gd" id="2_lpet8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rff53"]
+size = Vector3(1.4536743, 1.7435913, 2.3499756)
+
+[node name="animal-fox" unique_id=1261627065 instance=ExtResource("1_c8pdp")]
+script = ExtResource("2_lpet8")
+
+[node name="body" parent="animal-fox/root" parent_id_path=PackedInt32Array(1308535957) index="0" unique_id=1192466836]
+transform = Transform3D(0.9824088, 0.17322515, 0.069756456, -0.17364816, 0.98480767, -4.656613e-10, -0.0686967, -0.012113079, 0.9975641, 1.573182e-08, 0.18124998, -3.8083503e-08)
+
+[node name="tail" parent="animal-fox/root/body" index="0" unique_id=662713966]
+transform = Transform3D(0.93969256, -0.34202012, 0, 0.34202012, 0.93969256, 0, 0, 0, 1, 0, 0.53749996, -0.4950962)
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1329858348]
+unique_name_in_owner = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="2" unique_id=1646324026]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=126933628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10726929, 0.874176, -0.22784424)
+shape = SubResource("BoxShape3D_rff53")

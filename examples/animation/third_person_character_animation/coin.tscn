@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://6ye8knltlhdt"]
+
+[ext_resource type="PackedScene" uid="uid://es6qa3xuqul8" path="res://assets/models/platformer_items/coin-gold.glb" id="1_saknu"]
+[ext_resource type="Script" uid="uid://g712bmruec2l" path="res://examples/animation/third_person_character_animation/coin.gd" id="2_mq1re"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_saknu"]
+radius = 0.18682611
+
+[node name="coin" unique_id=2143653872 instance=ExtResource("1_saknu")]
+script = ExtResource("2_mq1re")
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=224586234]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1451924321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20422545, 0)
+shape = SubResource("SphereShape3D_saknu")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

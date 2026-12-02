@@ -47,6 +47,7 @@ material = ExtResource("2_1ddxw")
 
 [node name="animal-fox" parent="." unique_id=1261627065 instance=ExtResource("2_wqb02")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.607)
+script = null
 
 [node name="GobotSkin" parent="." unique_id=387738634 instance=ExtResource("3_adds4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9881358, 0, 0.152)

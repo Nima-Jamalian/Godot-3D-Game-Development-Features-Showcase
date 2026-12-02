@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://s3gojwgf7qwk"]
+
+[ext_resource type="Script" uid="uid://7grqxss2gdo3" path="res://examples/animation/third_person_character_animation/robot.gd" id="1_qxskr"]
+[ext_resource type="PackedScene" uid="uid://cu5vvix4dttvs" path="res://examples/animation/third_person_character_animation/robot_model.tscn" id="1_woj1a"]
+[ext_resource type="AudioStream" uid="uid://jmymp74mao77" path="res://assets/audios/walking.ogg" id="3_2hjyd"]
+[ext_resource type="AudioStream" uid="uid://dkobiyb4yck02" path="res://assets/audios/jump.ogg" id="4_w4ppu"]
+[ext_resource type="AudioStream" uid="uid://cftnsf1reojgt" path="res://assets/audios/coin_collect_chime.wav" id="5_jdrdb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_woj1a"]
+radius = 0.3359375
+height = 0.85839844
+
+[node name="Robot" type="CharacterBody3D" unique_id=1797188872 groups=["Player"]]
+platform_floor_layers = 4294967294
+script = ExtResource("1_qxskr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=203693223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4165039, 0)
+shape = SubResource("CapsuleShape3D_woj1a")
+
+[node name="Visuals" type="Node3D" parent="." unique_id=1841980146]
+
+[node name="RobotModel" parent="Visuals" unique_id=845958500 instance=ExtResource("1_woj1a")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Visuals/RobotModel/character-robot" parent_id_path=PackedInt32Array(845958500, 261284469) index="0" unique_id=1940162485]
+bones/4/rotation = Quaternion(0, 0, -0.38268346, 0.9238795)
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1086159860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27510267, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1255484972]
+spring_length = 4.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1196301856]
+
+[node name="FootstepSound" type="AudioStreamPlayer3D" parent="." unique_id=200294757]
+stream = ExtResource("3_2hjyd")
+
+[node name="JumpSound" type="AudioStreamPlayer3D" parent="." unique_id=144551904]
+stream = ExtResource("4_w4ppu")
+
+[node name="CoinCollectionSound" type="AudioStreamPlayer3D" parent="." unique_id=1960823258]
+stream = ExtResource("5_jdrdb")
+
+[connection signal="animation_finished" from="Visuals/RobotModel/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+
+[editable path="Visuals/RobotModel"]
