@@ -8,14 +8,14 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_woj1a"]
 radius = 0.3359375
-height = 0.85839844
+height = 0.84716797
 
 [node name="Robot" type="CharacterBody3D" unique_id=1797188872 groups=["Player"]]
 platform_floor_layers = 4294967294
 script = ExtResource("1_qxskr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=203693223]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4165039, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42211914, 0)
 shape = SubResource("CapsuleShape3D_woj1a")
 
 [node name="Visuals" type="Node3D" parent="." unique_id=1841980146]
