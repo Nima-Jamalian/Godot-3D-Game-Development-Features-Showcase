@@ -11,6 +11,7 @@ radius = 0.22265625
 height = 0.84716797
 
 [node name="Player" unique_id=674680085 groups=["Player"] instance=ExtResource("1_ihluh")]
+platform_floor_layers = 4294967294
 script = ExtResource("2_7lag0")
 
 [node name="Node3D" type="Node3D" parent="." index="0" unique_id=834769335]

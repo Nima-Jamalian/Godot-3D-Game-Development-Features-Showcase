@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bxfiett50b763" path="res://assets/textures/prototype/dark/texture_01.png" id="3_af0ya"]
 [ext_resource type="PackedScene" uid="uid://6ye8knltlhdt" path="res://examples/animation/third_person_character_animation/coin.tscn" id="5_af0ya"]
 [ext_resource type="PackedScene" uid="uid://dcmaqejpav5lc" path="res://examples/animation/third_person_character_animation/player.tscn" id="5_peqwf"]
+[ext_resource type="PackedScene" uid="uid://dmrk07t0c7akg" path="res://examples/animation/third_person_character_animation/block_grass_large.tscn" id="6_peqwf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_16hfp"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -80,11 +81,6 @@ size = Vector3(1, 1, 30.96289)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1jrsi"]
 size = Vector3(1, 1, 30.96289)
-
-[sub_resource type="BoxMesh" id="BoxMesh_n8rke"]
-material = SubResource("StandardMaterial3D_3coyt")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3coyt"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4al5h"]
 albedo_color = Color(0.74509805, 0, 0, 1)
@@ -238,77 +234,51 @@ mesh = SubResource("BoxMesh_15oos")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0478516, -7.948593)
 shape = SubResource("BoxShape3D_1jrsi")
 
-[node name="Platforms" type="Node3D" parent="." unique_id=274082878]
+[node name="Platforms" type="Node3D" parent="." unique_id=1645181067]
 
-[node name="Platform1" type="StaticBody3D" parent="Platforms" unique_id=1061284321]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.067879, 1.0521781, 2.4068775)
-metadata/_edit_group_ = true
+[node name="block-grass-large" parent="Platforms" unique_id=1651623725 instance=ExtResource("6_peqwf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.021442, 0.4623413, 2.448172)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Platform1" unique_id=2092316817]
-mesh = SubResource("BoxMesh_n8rke")
+[node name="block-grass-large2" parent="Platforms" unique_id=941307339 instance=ExtResource("6_peqwf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.021442, 1.4623413, 2.448172)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Platform1" unique_id=1729108887]
-shape = SubResource("BoxShape3D_3coyt")
+[node name="block-grass-large3" parent="Platforms" unique_id=1441087149 instance=ExtResource("6_peqwf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.021442, 2.4623413, -1.5712895)
 
-[node name="Platform2" type="StaticBody3D" parent="Platforms" unique_id=1843178284]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.067879, 2.0521781, 2.4068775)
-metadata/_edit_group_ = true
+[node name="block-grass-large4" parent="Platforms" unique_id=1607983818 instance=ExtResource("6_peqwf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.021442, 3.4623413, -5.5712895)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Platform2" unique_id=478076764]
-mesh = SubResource("BoxMesh_n8rke")
+[node name="block-grass-large5" parent="Platforms" unique_id=1422983234 instance=ExtResource("6_peqwf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.021442, 4.4623413, -9.571289)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Platform2" unique_id=631382195]
-shape = SubResource("BoxShape3D_3coyt")
+[node name="block-grass-large6" parent="Platforms" unique_id=1242455157 instance=ExtResource("6_peqwf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.021442, 5.4623413, -9.571289)
 
-[node name="Platform3" type="StaticBody3D" parent="Platforms" unique_id=2030721370]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.067879, 3.0521781, -1.5931225)
-metadata/_edit_group_ = true
+[node name="block-grass-large7" parent="Platforms" unique_id=293921079 instance=ExtResource("6_peqwf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0214424, 6.4623413, -9.571289)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Platform3" unique_id=1393114570]
-mesh = SubResource("BoxMesh_n8rke")
+[node name="Coins" type="Node3D" parent="." unique_id=611894671]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Platform3" unique_id=1048386852]
-shape = SubResource("BoxShape3D_3coyt")
+[node name="Coin" parent="Coins" unique_id=60843089 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.066963, 2.039761, 2.395891)
 
-[node name="Platform4" type="StaticBody3D" parent="Platforms" unique_id=1554576917]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.067879, 4.0521784, -5.5931225)
-metadata/_edit_group_ = true
+[node name="Coin2" parent="Coins" unique_id=2099382545 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 3.039761, 2.395891)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Platform4" unique_id=454152133]
-mesh = SubResource("BoxMesh_n8rke")
+[node name="Coin3" parent="Coins" unique_id=74745520 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 4.039761, -1.604109)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Platform4" unique_id=1685205124]
-shape = SubResource("BoxShape3D_3coyt")
+[node name="Coin4" parent="Coins" unique_id=509818483 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 5.039761, -5.604109)
 
-[node name="Platform5" type="StaticBody3D" parent="Platforms" unique_id=1027918330]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.067879, 5.0521784, -9.5931225)
-metadata/_edit_group_ = true
+[node name="Coin5" parent="Coins" unique_id=588031080 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 6.039761, -9.604109)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Platform5" unique_id=398493669]
-mesh = SubResource("BoxMesh_n8rke")
+[node name="Coin6" parent="Coins" unique_id=194883583 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.066963, 7.039761, -9.604109)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Platform5" unique_id=836286281]
-shape = SubResource("BoxShape3D_3coyt")
-
-[node name="Platform6" type="StaticBody3D" parent="Platforms" unique_id=1857905446]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.067879, 6.0521784, -9.5931225)
-metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Platform6" unique_id=534589751]
-mesh = SubResource("BoxMesh_n8rke")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Platform6" unique_id=1944652923]
-shape = SubResource("BoxShape3D_3coyt")
-
-[node name="Platform7" type="StaticBody3D" parent="Platforms" unique_id=1320426849]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0678787, 7.0521784, -9.5931225)
-metadata/_edit_group_ = true
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Platform7" unique_id=559851579]
-mesh = SubResource("BoxMesh_n8rke")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Platform7" unique_id=337489242]
-shape = SubResource("BoxShape3D_3coyt")
+[node name="Coin7" parent="Coins" unique_id=896700269 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.066963, 8.039761, -9.604109)
 
 [node name="Balls" type="Node3D" parent="." unique_id=1869529468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.6832314)
@@ -389,24 +359,3 @@ mesh = SubResource("SphereMesh_ybrca")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Balls/CyanBall" unique_id=229092424]
 shape = SubResource("SphereShape3D_3253f")
-
-[node name="coin" parent="." unique_id=60843089 instance=ExtResource("5_af0ya")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.066963, 2.039761, 2.395891)
-
-[node name="coin2" parent="." unique_id=2099382545 instance=ExtResource("5_af0ya")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 3.039761, 2.395891)
-
-[node name="coin3" parent="." unique_id=74745520 instance=ExtResource("5_af0ya")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 4.039761, -1.604109)
-
-[node name="coin4" parent="." unique_id=509818483 instance=ExtResource("5_af0ya")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 5.039761, -5.604109)
-
-[node name="coin5" parent="." unique_id=588031080 instance=ExtResource("5_af0ya")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 6.039761, -9.604109)
-
-[node name="coin6" parent="." unique_id=194883583 instance=ExtResource("5_af0ya")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.066963, 7.039761, -9.604109)
-
-[node name="coin7" parent="." unique_id=896700269 instance=ExtResource("5_af0ya")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.066963, 8.039761, -9.604109)

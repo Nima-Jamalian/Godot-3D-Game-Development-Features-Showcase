@@ -6,7 +6,7 @@
 [sub_resource type="SphereShape3D" id="SphereShape3D_saknu"]
 radius = 0.2
 
-[node name="coin" unique_id=60843089 instance=ExtResource("1_saknu")]
+[node name="Coin" unique_id=60843089 instance=ExtResource("1_saknu")]
 script = ExtResource("2_mq1re")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." index="1" unique_id=20971157]
