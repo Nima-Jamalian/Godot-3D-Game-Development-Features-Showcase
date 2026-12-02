@@ -3,8 +3,8 @@
 [ext_resource type="Material" uid="uid://b1wfhv8wkmp25" path="res://resources/materials/ground_prototype_standard_material_3d.tres" id="1_x7abu"]
 [ext_resource type="Texture2D" uid="uid://3qn86xq57kp5" path="res://assets/textures/prototype/green/texture_09.png" id="2_ifb0w"]
 [ext_resource type="Texture2D" uid="uid://bxfiett50b763" path="res://assets/textures/prototype/dark/texture_01.png" id="3_af0ya"]
-[ext_resource type="PackedScene" uid="uid://s3gojwgf7qwk" path="res://examples/animation/third_person_character_animation/robot.tscn" id="3_pknxv"]
-[ext_resource type="PackedScene" uid="uid://6ye8knltlhdt" path="res://examples/animation/third_person_character_animation/coin.tscn" id="4_15oos"]
+[ext_resource type="PackedScene" uid="uid://6ye8knltlhdt" path="res://examples/animation/third_person_character_animation/coin.tscn" id="5_af0ya"]
+[ext_resource type="PackedScene" uid="uid://dcmaqejpav5lc" path="res://examples/animation/third_person_character_animation/player.tscn" id="5_peqwf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_16hfp"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -122,11 +122,11 @@ environment = SubResource("Environment_3253f")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Robot" parent="." unique_id=1797188872 instance=ExtResource("3_pknxv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32100725, 0.5, 2.2103992)
+[node name="Player" parent="." unique_id=674680085 instance=ExtResource("5_peqwf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Ground" type="CSGBox3D" parent="." unique_id=553448651]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.290283, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02448845, -5.3279448, 0.016210556)
 use_collision = true
 collision_layer = 3
 size = Vector3(30.976807, 11.580566, 34.387695)
@@ -310,29 +310,6 @@ mesh = SubResource("BoxMesh_n8rke")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Platform7" unique_id=337489242]
 shape = SubResource("BoxShape3D_3coyt")
 
-[node name="Coins" type="Node3D" parent="." unique_id=528673159]
-
-[node name="coin" parent="Coins" unique_id=2143653872 instance=ExtResource("4_15oos")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.072762, 1.9362793, 2.4388404)
-
-[node name="coin2" parent="Coins" unique_id=1719343108 instance=ExtResource("4_15oos")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.072762, 2.9362793, 2.4388404)
-
-[node name="coin3" parent="Coins" unique_id=322587555 instance=ExtResource("4_15oos")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.072762, 3.9362793, -1.5611596)
-
-[node name="coin4" parent="Coins" unique_id=2029835807 instance=ExtResource("4_15oos")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.072762, 4.9362793, -5.5611596)
-
-[node name="coin5" parent="Coins" unique_id=2140874706 instance=ExtResource("4_15oos")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.072762, 5.9362793, -9.561159)
-
-[node name="coin6" parent="Coins" unique_id=1900827130 instance=ExtResource("4_15oos")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.072762, 6.9362793, -9.561159)
-
-[node name="coin7" parent="Coins" unique_id=1392135368 instance=ExtResource("4_15oos")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0727615, 7.9362793, -9.561159)
-
 [node name="Balls" type="Node3D" parent="." unique_id=1869529468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.6832314)
 
@@ -412,3 +389,24 @@ mesh = SubResource("SphereMesh_ybrca")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Balls/CyanBall" unique_id=229092424]
 shape = SubResource("SphereShape3D_3253f")
+
+[node name="coin" parent="." unique_id=60843089 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.066963, 2.039761, 2.395891)
+
+[node name="coin2" parent="." unique_id=2099382545 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 3.039761, 2.395891)
+
+[node name="coin3" parent="." unique_id=74745520 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 4.039761, -1.604109)
+
+[node name="coin4" parent="." unique_id=509818483 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 5.039761, -5.604109)
+
+[node name="coin5" parent="." unique_id=588031080 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.066963, 6.039761, -9.604109)
+
+[node name="coin6" parent="." unique_id=194883583 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.066963, 7.039761, -9.604109)
+
+[node name="coin7" parent="." unique_id=896700269 instance=ExtResource("5_af0ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.066963, 8.039761, -9.604109)

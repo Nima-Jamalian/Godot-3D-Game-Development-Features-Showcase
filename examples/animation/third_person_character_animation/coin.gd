@@ -24,9 +24,8 @@ func _process(delta: float) -> void:
 	# rather than moving relative to its current position.
 	position.y = start_position.y + sin(Time.get_ticks_msec() / 1000.0 * float_speed) * float_height
 
-
-func _on_area_3d_body_entered(body: Node3D) -> void:
+func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("Player"):
 		#print("Coin Collected!");
-		body.get_node("CoinCollectionSound").play()
+		body.play_pick_up_coin_sound()
 		queue_free()

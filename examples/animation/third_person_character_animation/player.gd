@@ -5,15 +5,16 @@ extends CharacterBody3D
 @export var mouse_sensitivity := 0.3
 @export var rotation_speed := 10.0
 @export var push_force := 2.0
-var is_attacking := false
+#var is_attacking := false
 var just_jumped := false
 
 @onready var camera_pivot: Node3D = $CameraPivot
-@onready var character_model: Node3D = $Visuals
+@onready var character_model: Node3D = $"character-robot"
 @onready var spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
-@onready var animation_player: AnimationPlayer = $Visuals/RobotModel/AnimationPlayer
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var footstep_sound: AudioStreamPlayer3D = $FootstepSound
 @onready var jump_sound: AudioStreamPlayer3D = $JumpSound
+@onready var coin_collection_sound: AudioStreamPlayer3D = $CoinCollectionSound
 
 
 func _ready() -> void:
@@ -62,7 +63,7 @@ func _physics_process(delta: float) -> void:
 	# rather than using the world's fixed forward and backward directions.
 	direction = direction.rotated(Vector3.UP, camera_pivot.rotation.y)
 
-	if direction != Vector3.ZERO: #TO CHECK
+	if direction != Vector3.ZERO:
 		# Move the player
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
@@ -93,9 +94,9 @@ func _physics_process(delta: float) -> void:
 		velocity.z = 0
 	
 	# Do not move the chracter if attacking
-	if is_attacking:
-		velocity.x = 0
-		velocity.z = 0
+	#if is_attacking:
+		#velocity.x = 0
+		#velocity.z = 0
 	
 	# Move the character
 	move_and_slide()  
@@ -121,16 +122,16 @@ func handle_collisions() -> void:
 
 # Handles character animations based on player input and movement.
 func handle_animations() -> void:
-	# Check if the player wants to attack
-	if Input.is_action_just_pressed("attack") and not is_attacking:
-		is_attacking = true
-		animation_player.play("attack-melee-right")
-		# Stop horizontal movement while attacking
-		velocity.x = 0
-		velocity.z = 0
-	# Don't interrupt the attack animation
-	if is_attacking:
-		return
+	## Check if the player wants to attack
+	#if Input.is_action_just_pressed("attack") and not is_attacking:
+		#is_attacking = true
+		#animation_player.play("attack-melee-right")
+		## Stop horizontal movement while attacking
+		#velocity.x = 0
+		#velocity.z = 0
+	## Don't interrupt the attack animation
+	#if is_attacking:
+		#return
 	# Play jump animation when the character is in the air
 	if not is_on_floor():
 		if animation_player.current_animation != "jump":
@@ -144,9 +145,9 @@ func handle_animations() -> void:
 		if animation_player.current_animation != "idle":
 			animation_player.play("idle")
 
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	if anim_name == "attack-melee-right":
-		is_attacking = false
+#func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	#if anim_name == "attack-melee-right":
+		#is_attacking = false
 
 func handle_sounds() -> void:
 	# Play jump sound when the player jumps
@@ -161,3 +162,6 @@ func handle_sounds() -> void:
 	else:
 		# Stop footsteps when the character stops or jumps
 		footstep_sound.stop()
+		
+func play_pick_up_coin_sound() -> void:
+	coin_collection_sound.play()

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dcmaqejpav5lc"]
+
+[ext_resource type="PackedScene" uid="uid://cthi28v81bo2" path="res://assets/models/character/character-robot.glb" id="1_ihluh"]
+[ext_resource type="Script" uid="uid://cunlw5ga47h4r" path="res://examples/animation/third_person_character_animation/player.gd" id="2_7lag0"]
+[ext_resource type="AudioStream" uid="uid://jmymp74mao77" path="res://assets/audios/walking.ogg" id="2_lou5o"]
+[ext_resource type="AudioStream" uid="uid://dkobiyb4yck02" path="res://assets/audios/jump.ogg" id="3_7lag0"]
+[ext_resource type="AudioStream" uid="uid://cftnsf1reojgt" path="res://assets/audios/coin_collect_chime.wav" id="4_g8m7u"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lou5o"]
+radius = 0.22265625
+height = 0.84716797
+
+[node name="Player" unique_id=674680085 groups=["Player"] instance=ExtResource("1_ihluh")]
+script = ExtResource("2_7lag0")
+
+[node name="Node3D" type="Node3D" parent="." index="0" unique_id=834769335]
+
+[node name="Skeleton3D" parent="character-robot" parent_id_path=PackedInt32Array(996753680) index="0" unique_id=520692764]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+bones/4/rotation = Quaternion(0, 0, -0.38268346, 0.9238795)
+bones/5/rotation = Quaternion(0, 0, 0.3826835, 0.92387956)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="3" unique_id=1172813119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42211914, 0)
+shape = SubResource("CapsuleShape3D_lou5o")
+
+[node name="CameraPivot" type="Node3D" parent="." index="4" unique_id=1896357383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50930035, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" index="0" unique_id=1036739630]
+spring_length = 3.0
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" index="0" unique_id=1304303218]
+
+[node name="FootstepSound" type="AudioStreamPlayer3D" parent="." index="5" unique_id=1222820392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27510267, 0)
+stream = ExtResource("2_lou5o")
+
+[node name="JumpSound" type="AudioStreamPlayer3D" parent="." index="6" unique_id=1012983324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27510267, 0)
+stream = ExtResource("3_7lag0")
+
+[node name="CoinCollectionSound" type="AudioStreamPlayer3D" parent="." index="7" unique_id=176118163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27510267, 0)
+stream = ExtResource("4_g8m7u")

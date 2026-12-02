@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://cu5vvix4dttvs"]
-
-[ext_resource type="PackedScene" uid="uid://cthi28v81bo2" path="res://assets/models/character/character-robot.glb" id="1_uaxxy"]
-
-[node name="RobotModel" unique_id=845958500 instance=ExtResource("1_uaxxy")]
-
-[node name="Skeleton3D" parent="character-robot" parent_id_path=PackedInt32Array(261284469) index="0" unique_id=1940162485]
-bones/4/rotation = Quaternion(0, 0, -0.3826835, 0.92387956)
-bones/5/rotation = Quaternion(0, 0, 0.3826835, 0.92387956)
