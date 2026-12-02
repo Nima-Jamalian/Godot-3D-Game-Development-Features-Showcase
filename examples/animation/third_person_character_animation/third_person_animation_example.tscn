@@ -2,6 +2,7 @@
 
 [ext_resource type="Material" uid="uid://b1wfhv8wkmp25" path="res://resources/materials/ground_prototype_standard_material_3d.tres" id="1_x7abu"]
 [ext_resource type="Texture2D" uid="uid://3qn86xq57kp5" path="res://assets/textures/prototype/green/texture_09.png" id="2_ifb0w"]
+[ext_resource type="Texture2D" uid="uid://bxfiett50b763" path="res://assets/textures/prototype/dark/texture_01.png" id="3_af0ya"]
 [ext_resource type="PackedScene" uid="uid://s3gojwgf7qwk" path="res://examples/animation/third_person_character_animation/robot.tscn" id="3_pknxv"]
 [ext_resource type="PackedScene" uid="uid://6ye8knltlhdt" path="res://examples/animation/third_person_character_animation/coin.tscn" id="4_15oos"]
 
@@ -19,6 +20,42 @@ sky = SubResource("Sky_gxv1x")
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 glow_enabled = true
+fog_light_color = Color(0.17576623, 0.54766417, 0.97149473, 1)
+fog_height = -2.0
+fog_height_density = 0.5439
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_peqwf"]
+albedo_color = Color(0, 2.454227, 0, 1)
+albedo_texture = ExtResource("3_af0ya")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1jrsi"]
+albedo_color = Color(0, 0, 2.454227, 1)
+albedo_texture = ExtResource("3_af0ya")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y6d1i"]
+albedo_color = Color(1.8247963, 1.8247963, 0, 1)
+albedo_texture = ExtResource("3_af0ya")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qxo1v"]
+albedo_color = Color(0, 2.454227, 2.454227, 1)
+albedo_texture = ExtResource("3_af0ya")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_af0ya"]
+albedo_color = Color(2.454227, 0, 0, 1)
+albedo_texture = ExtResource("3_af0ya")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmp5a"]
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvtrk"]
+albedo_color = Color(2.454227, 0, 2.454227, 1)
+albedo_texture = ExtResource("3_af0ya")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3coyt"]
 albedo_texture = ExtResource("2_ifb0w")
@@ -89,23 +126,72 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32100725, 0.5, 2.2103992)
 
 [node name="Ground" type="CSGBox3D" parent="." unique_id=553448651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.290283, 0)
 use_collision = true
 collision_layer = 3
-size = Vector3(30.976807, 1, 34.387695)
+size = Vector3(30.976807, 11.580566, 34.387695)
 material = ExtResource("1_x7abu")
 
-[node name="CSGSphere3D" type="CSGSphere3D" parent="Ground" unique_id=1430696508]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63445234, 2.2628744, -9.30722)
+[node name="GreenCSGSphere3D" type="CSGSphere3D" parent="Ground" unique_id=1430696508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4340105, 5.8910027, -14.717825)
 operation = 2
-radius = 2.941463
+radius = 1.166194
 radial_segments = 30
 rings = 30
-material = ExtResource("1_x7abu")
+material = SubResource("StandardMaterial3D_peqwf")
+
+[node name="BlueCSGSphere3D" type="CSGSphere3D" parent="Ground" unique_id=1001915087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4340105, 5.8910027, -14.717825)
+operation = 2
+radius = 1.166194
+radial_segments = 30
+rings = 30
+material = SubResource("StandardMaterial3D_1jrsi")
+
+[node name="YellowCSGSphere3D" type="CSGSphere3D" parent="Ground" unique_id=113302874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4340105, 5.8910027, -14.717825)
+operation = 2
+radius = 1.166194
+radial_segments = 30
+rings = 30
+material = SubResource("StandardMaterial3D_y6d1i")
+
+[node name="CyanCSGSphere3D" type="CSGSphere3D" parent="Ground" unique_id=1515895159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4340105, 5.8910027, -14.717825)
+operation = 2
+radius = 1.166194
+radial_segments = 30
+rings = 30
+material = SubResource("StandardMaterial3D_qxo1v")
+
+[node name="RedCSGSphere3D" type="CSGSphere3D" parent="Ground" unique_id=281681912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5398102, 5.8910027, -14.717825)
+operation = 2
+radius = 1.166194
+radial_segments = 30
+rings = 30
+material = SubResource("StandardMaterial3D_af0ya")
+
+[node name="WhiteCSGSphere3D" type="CSGSphere3D" parent="Ground" unique_id=310418379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.53981, 5.8910027, -14.717825)
+operation = 2
+radius = 1.166194
+radial_segments = 30
+rings = 30
+material = SubResource("StandardMaterial3D_nmp5a")
+
+[node name="MagentaCSGSphere3D" type="CSGSphere3D" parent="Ground" unique_id=1701068667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.53981, 5.8910027, -14.717825)
+operation = 2
+radius = 1.166194
+radial_segments = 30
+rings = 30
+material = SubResource("StandardMaterial3D_nvtrk")
 
 [node name="Walls" type="Node3D" parent="." unique_id=1007380495]
 
 [node name="Wall" type="StaticBody3D" parent="Walls" unique_id=179862019]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.986637, 3.0175738, 9.564683)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.9883995, 3.0478683, 9.626037)
 metadata/_edit_group_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall" unique_id=1207458813]
@@ -117,7 +203,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0478516, -9.606537)
 shape = SubResource("BoxShape3D_15oos")
 
 [node name="Wall2" type="StaticBody3D" parent="Walls" unique_id=1538735495]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.988653, 3.0175738, 9.564683)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9883995, 3.0478683, 9.626037)
 metadata/_edit_group_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall2" unique_id=360713397]
@@ -129,7 +215,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0478516, -9.606537)
 shape = SubResource("BoxShape3D_af0ya")
 
 [node name="Wall3" type="StaticBody3D" parent="Walls" unique_id=190429696]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.9146957, 3.0175738, 16.679483)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.9066963, 3.0478683, 16.693798)
 metadata/_edit_group_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall3" unique_id=340400763]
@@ -141,7 +227,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.0478516, -7.9136963)
 shape = SubResource("BoxShape3D_peqwf")
 
 [node name="Wall4" type="StaticBody3D" parent="Walls" unique_id=1389181389]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.028898, 3.0175738, -16.70116)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.955593, 3.0478683, -16.6548)
 metadata/_edit_group_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/Wall4" unique_id=1367572930]
